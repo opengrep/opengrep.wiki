@@ -2,9 +2,11 @@
 
 ## Overview
 
-The `--taint-intrafile` flag enables cross-function taint analysis within a single file. This allows OpenGrep to track how taint flows through function calls, method invocations, object constructors, and return values - detecting vulnerabilities that span multiple functions in the same file.
+The `--taint-intrafile` flag enables cross-function taint analysis within a single file. This allows Opengrep
+ to track how taint flows through function calls, method invocations, object constructors, and return values - detecting vulnerabilities that span multiple functions in the same file.
 
-**Key Insight**: Without `--taint-intrafile`, taint analysis is limited to single functions. With this flag, OpenGrep builds function signatures and uses topological ordering to propagate taint across function boundaries.
+**Key Insight**: Without `--taint-intrafile`, taint analysis is limited to single functions. With this flag, Opengrep
+ builds function signatures and uses topological ordering to propagate taint across function boundaries.
 
 ## How to Run These Examples
 
@@ -27,7 +29,8 @@ rules:
     severity: ERROR
 ```
 
-### Running OpenGrep
+### Running Opengrep
+
 
 ```bash
 # Without cross-function analysis (baseline)
@@ -70,9 +73,11 @@ def main():
 - Reaches `sink()`
 
 **Results:**
-- OpenGrep without `--taint-intrafile`: ✗ No finding
-- OpenGrep with `--taint-intrafile`: ✓ **Finding detected**
-- Semgrep with `--pro-intrafile`: ✓ **Finding detected**
+- Opengrep
+ without `--taint-intrafile`: ❌ No finding
+- Opengrep
+ with `--taint-intrafile`: ✅ **Finding detected**
+- Semgrep with `--pro-intrafile`: ✅ **Finding detected**
 
 ---
 
@@ -102,9 +107,11 @@ def main():
 - Assigned to local variable and reaches `sink()`
 
 **Results:**
-- OpenGrep without `--taint-intrafile`: ✗ No finding
-- OpenGrep with `--taint-intrafile`: ✓ **Finding detected**
-- Semgrep with `--pro-intrafile`: ✗ **No finding** (Semgrep doesn't track taint through constructors in this pattern)
+- Opengrep
+ without `--taint-intrafile`: ❌ No finding
+- Opengrep
+ with `--taint-intrafile`: ✅ **Finding detected**
+- Semgrep with `--pro-intrafile`: ❌ **No finding** (Semgrep doesn't track taint through constructors in this pattern)
 
 ---
 
@@ -135,9 +142,11 @@ def main():
 - Reaches sink
 
 **Results:**
-- OpenGrep without `--taint-intrafile`: ✗ No finding
-- OpenGrep with `--taint-intrafile`: ✓ **Finding detected**
-- Semgrep with `--pro-intrafile`: ✗ **No finding** (Semgrep doesn't track taint through field assignments)
+- Opengrep
+ without `--taint-intrafile`: ❌ No finding
+- Opengrep
+ with `--taint-intrafile`: ✅ **Finding detected**
+- Semgrep with `--pro-intrafile`: ❌ **No finding** (Semgrep doesn't track taint through field assignments)
 
 ---
 
@@ -165,9 +174,11 @@ def main():
 - Taint flows from method call to sink
 
 **Results:**
-- OpenGrep without `--taint-intrafile`: ✗ No finding
-- OpenGrep with `--taint-intrafile`: ✓ **Finding detected**
-- Semgrep with `--pro-intrafile`: ✗ **No finding** (Semgrep doesn't track taint through inter-method calls)
+- Opengrep
+ without `--taint-intrafile`: ❌ No finding
+- Opengrep
+ with `--taint-intrafile`: ✅ **Finding detected**
+- Semgrep with `--pro-intrafile`: ❌ **No finding** (Semgrep doesn't track taint through inter-method calls)
 
 ---
 
@@ -204,9 +215,11 @@ def main():
 - Taint reaches sink through multiple function hops
 
 **Results:**
-- OpenGrep without `--taint-intrafile`: ✗ No finding
-- OpenGrep with `--taint-intrafile`: ✓ **Finding detected**
-- Semgrep with `--pro-intrafile`: ✗ **No finding** (Semgrep doesn't track taint through constructors and multi-hop propagation)
+- Opengrep
+ without `--taint-intrafile`: ❌ No finding
+- Opengrep
+ with `--taint-intrafile`: ✅ **Finding detected**
+- Semgrep with `--pro-intrafile`: ❌ **No finding** (Semgrep doesn't track taint through constructors and multi-hop propagation)
 
 ---
 
@@ -231,9 +244,11 @@ outer()
 - Taint flows to sink
 
 **Results:**
-- OpenGrep without `--taint-intrafile`: ✗ No finding
-- OpenGrep with `--taint-intrafile`: ✓ **Finding detected**
-- Semgrep with `--pro-intrafile`: ✓ **Finding detected**
+- Opengrep
+ without `--taint-intrafile`: ❌ No finding
+- Opengrep
+ with `--taint-intrafile`: ✅ **Finding detected**
+- Semgrep with `--pro-intrafile`: ✅ **Finding detected**
 
 ---
 
@@ -278,28 +293,69 @@ caller();
 - Taint propagates correctly
 
 **Results:**
-- OpenGrep without `--taint-intrafile`: ✗ No finding
-- OpenGrep with `--taint-intrafile`: ✓ **Finding detected**
-- Semgrep with `--pro-intrafile`: ✓ **Finding detected**
+- Opengrep
+ without `--taint-intrafile`: ❌ No finding
+- Opengrep
+ with `--taint-intrafile`: ✅ **Finding detected**
+- Semgrep with `--pro-intrafile`: ✅ **Finding detected**
 
 ---
+# Features not yet implemented:
+1. Inheritance is not yet supported, for example the following gives a false negative:
+```python
+class BaseClass:
+    def __init__(self):
+        self.name = source()
 
+class ChildClass(BaseClass):
+    def method(self):
+        sink(self.name)
+ 
+```
+**Results:**
+- Opengrep
+ without `--taint-intrafile`: ❌ No finding
+- Opengrep
+ with `--taint-intrafile`: ❌ No finding
+- Semgrep with `--pro-intrafile`: ❌ No finding
 
+2 Higher order functions. For example this will fail:
+```javascript
+function getHistory(name, owner) {
+  const result = source();
+  return result;
+}
+
+const history = await getHistory(name, owner);
+const items = history.flatMap((node) => {
+  const changes = node.associatedPullRequests.nodes;
+    return sink(changes);
+});
+```
+**Results:**
+- Opengrep
+ without `--taint-intrafile`: ❌ No finding
+- Opengrep
+ with `--taint-intrafile`: ❌ No finding
+- Semgrep with `--pro-intrafile`: ✅ **Finding detected**
 ## Summary Table
 
-| Example | Description | OpenGrep Standard | OpenGrep `--taint-intrafile` | Semgrep `--pro-intrafile` |
+| Example | Description | Opengrep without flag | Opengrep `--taint-intrafile` | Semgrep `--pro-intrafile` |
 |---------|-------------|-------------------|------------------------------|---------------------------|
-| 1 | Basic cross-function | ✗ | ✓ | ✓ |
-| 2 | Constructor taint | ✗ | ✓ | ✗ |
-| 3 | Field assignment | ✗ | ✓ | ✗ |
-| 4 | Inter-method flow | ✗ | ✓ | ✗ |
-| 5 | Multi-hop propagation | ✗ | ✓ | ✗ |
-| 6 | Nested functions | ✗ | ✓ | ✓ |
-| 7 | Topological order (JS) | ✗ | ✓ | ✓ |
-
+| 1 | Basic cross-function | ❌ | ✅  | ✅ |
+| 2 | Constructor taint | ❌ | ✅ | ❌ |
+| 3 | Field assignment | ❌ | ✅ | ❌ |
+| 4 | Inter-method flow | ❌ | ✅ | ❌ |
+| 5 | Multi-hop propagation | ❌ | ✅ | ❌ |
+| 6 | Nested functions | ❌ | ✅ | ✅ |
+| 7 | Topological order (JS) | ❌ | ✅ | ✅ |
+| 8 | Inheritance | ❌ | ❌ | ❌ |
+| 9 | Higher order functions | ❌ | ❌ | ✅ |
 **Key Findings:**
-- **OpenGrep with `--taint-intrafile` finds all 7 examples** ✓
-- **Semgrep with `--pro-intrafile` finds 3 out of 7 examples** (examples 1, 6, 7)
-- **OpenGrep's advantages over Semgrep**: Constructor-based taint tracking (examples 2, 5), field assignment propagation (example 3), inter-method flows (example 4)
-
+- **Opengrep
+ with `--taint-intrafile` finds  7/9 examples** ✅
+- **Semgrep with `--pro-intrafile` finds 4 out of 9 examples** 
+- **Opengrep
+'s advantages over Semgrep**: Constructor-based taint tracking (examples 2, 5), field assignment propagation (example 3), inter-method flows (example 4)
+- **Semgrep's advantages over Opengrep**: Higher order functions, example 9.
 
