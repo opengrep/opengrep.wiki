@@ -40,7 +40,7 @@ opengrep scan -c demo_taint.yaml example.py
 opengrep scan -c demo_taint.yaml example.py --taint-intrafile
 ```
 
-### Running Semgrep (for comparison)
+### Running Semgrep 1.139.0 (for comparison)
 
 ```bash
 # Semgrep's cross-function analysis
