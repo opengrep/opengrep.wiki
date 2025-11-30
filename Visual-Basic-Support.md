@@ -1,5 +1,3 @@
-# Visual Basic Support in Opengrep
-
 ## What’s Supported
 
 Opengrep supports Visual Basic (also known as Visual Basic .NET) based on language specification **version 16.9**. The implementation covers the full spec except for a few items listed in the **TODO** section below.
