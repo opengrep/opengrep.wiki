@@ -299,6 +299,26 @@ caller();
  with `--taint-intrafile`: ✅ **Finding detected**
 - Semgrep with `--pro-intrafile`: ✅ **Finding detected**
 
+
+## Example 8: Higher order functions. 
+```javascript
+function getHistory(name, owner) {
+  const result = source();
+  return result;
+}
+
+const history = await getHistory(name, owner);
+const items = history.flatMap((node) => {
+  const changes = node.associatedPullRequests.nodes;
+    return sink(changes);
+});
+```
+**Results:**
+- Opengrep
+ without `--taint-intrafile`: ❌ No finding
+- Opengrep
+ with `--taint-intrafile`: ✅ **Finding detected**
+- Semgrep with `--pro-intrafile`: ✅ **Finding detected**
 ---
 # Features not yet implemented:
 1. Inheritance is not yet supported, for example the following gives a false negative:
@@ -319,25 +339,7 @@ class ChildClass(BaseClass):
  with `--taint-intrafile`: ❌ No finding
 - Semgrep with `--pro-intrafile`: ❌ No finding
 
-2 Higher order functions. For example this will fail:
-```javascript
-function getHistory(name, owner) {
-  const result = source();
-  return result;
-}
 
-const history = await getHistory(name, owner);
-const items = history.flatMap((node) => {
-  const changes = node.associatedPullRequests.nodes;
-    return sink(changes);
-});
-```
-**Results:**
-- Opengrep
- without `--taint-intrafile`: ❌ No finding
-- Opengrep
- with `--taint-intrafile`: ❌ No finding
-- Semgrep with `--pro-intrafile`: ✅ **Finding detected**
 ## Summary Table
 
 | Example | Description | Opengrep without flag | Opengrep `--taint-intrafile` | Semgrep `--pro-intrafile` |
@@ -350,7 +352,7 @@ const items = history.flatMap((node) => {
 | 6 | Nested functions | ❌ | ✅ | ✅ |
 | 7 | Topological order (JS) | ❌ | ✅ | ✅ |
 | 8 | Inheritance | ❌ | ❌ | ❌ |
-| 9 | Higher order functions | ❌ | ❌ | ✅ |
+| 9 | Higher order functions | ❌ | ✅ | ✅ |
 **Key Findings:**
 - **Opengrep
  with `--taint-intrafile` finds  7/9 examples** ✅
