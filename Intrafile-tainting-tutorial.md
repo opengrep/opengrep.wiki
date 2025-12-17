@@ -359,5 +359,4 @@ class ChildClass(BaseClass):
 - **Semgrep with `--pro-intrafile` finds 4 out of 9 examples** 
 - **Opengrep
 's advantages over Semgrep**: Constructor-based taint tracking (examples 2, 5), field assignment propagation (example 3), inter-method flows (example 4)
-- **Semgrep's advantages over Opengrep**: Higher order functions, example 9.
 
