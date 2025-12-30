@@ -45,7 +45,7 @@ We tested both tools on a [comprehensive HOF test file](https://github.com/openg
 
 ```bash
 # Opengrep
-opengrep scan --config rule.yaml test.ts --experimental --taint-intrafile
+opengrep scan --config rule.yaml test.ts --taint-intrafile
 
 # Semgrep Pro
 semgrep scan --config rule.yaml test.ts --pro-intrafile
