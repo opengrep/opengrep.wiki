@@ -301,24 +301,22 @@ caller();
 
 
 ## Example 8: Higher order functions. 
-```javascript
-function getHistory(name, owner) {
-  const result = source();
-  return result;
+```typescript
+function test_custom_foreach() {
+  const arr = [source()];
+  customForEach(arr, (x) => {
+    sink(x); 
+  });
 }
-
-const history = await getHistory(name, owner);
-const items = history.flatMap((node) => {
-  const changes = node.associatedPullRequests.nodes;
-    return sink(changes);
-});
 ```
+
+This is a complex issue. Support for various constructs is subtle and language dependent. We support as many use cases as possible.  Details are discussed in [Higher order functions tutorial](https://github.com/opengrep/opengrep/wiki/Higher-order-functions-tutorial). 
 **Results:**
 - Opengrep
  without `--taint-intrafile`: ❌ No finding
 - Opengrep
  with `--taint-intrafile`: ✅ **Finding detected**
-- Semgrep with `--pro-intrafile`: ✅ **Finding detected**
+- Semgrep with `--pro-intrafile` ❌ No finding (but simpler use cases are detected)
 ---
 # Features not yet implemented:
 1. Inheritance is not yet supported, for example the following gives a false negative:
@@ -352,7 +350,7 @@ class ChildClass(BaseClass):
 | 6 | Nested functions | ❌ | ✅ | ✅ |
 | 7 | Topological order (JS) | ❌ | ✅ | ✅ |
 | 8 | Inheritance | ❌ | ❌ | ❌ |
-| 9 | Higher order functions | ❌ | ✅ | ✅ |
+| 9 | Higher order functions | ❌ | ✅ | partial |
 **Key Findings:**
 - **Opengrep
  with `--taint-intrafile` finds  7/9 examples** ✅
