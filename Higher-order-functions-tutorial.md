@@ -21,7 +21,7 @@ Without HOF-aware taint analysis, the connection between `userInput` and the cal
 ## Quick Start
 
 ```bash
-opengrep scan --config rule.yaml code.ts --experimental --taint-intrafile
+opengrep scan --f rule.yaml code.ts --taint-intrafile
 ```
 
 ## Example Rule
