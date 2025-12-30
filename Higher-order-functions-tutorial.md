@@ -51,15 +51,6 @@ opengrep scan --config rule.yaml test.ts --taint-intrafile
 semgrep scan --config rule.yaml test.ts --pro-intrafile
 ```
 
-### Results
-
-| Tool | Findings | Detection Rate |
-|------|----------|----------------|
-| **Opengrep** | **16/16** | **100%** |
-| Semgrep Pro (1.145.0) | 2/16 | 12.5% |
-| Semgrep OSS | 0/16 | 0% |
-
----
 
 ## All 16 Test Cases
 
