@@ -41,7 +41,7 @@ rules:
 
 ## Comparison: Opengrep vs Semgrep
 
-We tested both tools on a [comprehensive HOF test file](https://github.com/opengrep/opengrep/blob/HOF_fixes/tests/rules/cross_function_tainting/test_hof_comprehensive_ts.ts) with 16 taint flows:
+We tested both tools on a [comprehensive HOF test file](https://github.com/opengrep/opengrep/blob/71c379ba378f00c36a140b8b11253599d699694e/tests/rules/cross_function_tainting/test_hof_comprehensive_ts.ts) with 16 taint flows:
 
 ```bash
 # Opengrep
