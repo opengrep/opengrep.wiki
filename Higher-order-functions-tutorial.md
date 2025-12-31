@@ -54,7 +54,7 @@ semgrep scan --config rule.yaml test.ts --pro-intrafile
 
 ## All 16 Test Cases
 
-> **Test file**: [`tests/rules/cross_function_tainting/test_hof_comprehensive_ts.ts`](../tests/rules/cross_function_tainting/test_hof_comprehensive_ts.ts)
+> **Test file**: [`tests/rules/cross_function_tainting/test_hof_comprehensive_ts.ts`](https://github.com/opengrep/opengrep/blob/v1.14.0/tests/rules/cross_function_tainting/test_hof_comprehensive_ts.ts)
 
 ### Custom HOF Definitions
 
