@@ -317,6 +317,28 @@ This is a complex issue. Support for various constructs is subtle and language d
 - Opengrep
  with `--taint-intrafile`: ✅ **Finding detected**
 - Semgrep with `--pro-intrafile` ❌ No finding (but simpler use cases are detected)
+
+## Example 9: methods that taint
+
+Consider the following:
+```python
+def test_list_append():
+    tainted = source()
+    lst = []
+    lst.append(tainted)
+    sink(lst) 
+```
+the `lst` gets tainted by the append and so it should flow into the sink.
+**Results:**
+- Opengrep
+ without `--taint-intrafile`: ❌ No finding
+- Opengrep
+ with `--taint-intrafile`: ✅ **Finding detected**
+- Semgrep with `--pro-intrafile` ❌ No finding
+
+
+ 
+
 ---
 # Features not yet implemented:
 1. Inheritance is not yet supported, for example the following gives a false negative:
@@ -349,8 +371,9 @@ class ChildClass(BaseClass):
 | 5 | Multi-hop propagation | ❌ | ✅ | ❌ |
 | 6 | Nested functions | ❌ | ✅ | ✅ |
 | 7 | Topological order (JS) | ❌ | ✅ | ✅ |
-| 8 | Inheritance | ❌ | ❌ | ❌ |
-| 9 | Higher order functions | ❌ | ✅ | partial |
+| 8 | Higher order functions | ❌ | ✅ | partial |
+| 9 | Tainting methods | ❌ | ✅ | ❌ |
+| 10 | Inheritance | ❌ | ❌ | ❌ |
 **Key Findings:**
 - **Opengrep
  with `--taint-intrafile` finds  7/9 examples** ✅
