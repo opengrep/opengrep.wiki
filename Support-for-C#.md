@@ -1,5 +1,3 @@
-# Opengrep Support for C#
-
 This document summarizes the level of support for features of more recent editions of the C# language.
 
 ## Supported features
