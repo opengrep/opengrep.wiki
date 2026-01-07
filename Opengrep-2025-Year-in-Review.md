@@ -57,7 +57,7 @@ The `--taint-intrafile` flag enables sophisticated cross-function taint tracking
 
 ## Language-Specific Improvements
 
-- C# / .NET Extensive modernization effort including new syntax support, improved tainting support and bug fixes,
+- [C# / .NET](https://github.com/opengrep/opengrep/wiki/Support-for-C%23) Extensive modernization effort including new syntax support, improved tainting support and bug fixes,
 - Kotlin Taint Tracking Enhancements and bug fixes
 - Dart Parser fixes and taint analysis enhancements
 - Ruby Bug Fixes
