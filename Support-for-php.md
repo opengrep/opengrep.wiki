@@ -156,7 +156,7 @@
  ```
 
  ### Note: 
-In OpenGrep patterns, `...` retains its ellipsis meaning for pattern matching. In particular in order to wrote a pattern that matches a "callable ..." you need to use Closure::fromCallable
+In OpenGrep patterns, `...` retains its ellipsis meaning for pattern matching. In particular in order to wrote a pattern that matches a "callable ..." you need to use `Closure::fromCallable`
 
  ## Readonly classes
 
