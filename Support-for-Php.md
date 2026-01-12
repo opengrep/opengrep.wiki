@@ -1,4 +1,4 @@
- This document summarizes the PHP language improvements added to OpenGrep in 2025.
+ This document summarizes the PHP language improvements added to Opengrep in 2025.
 
  ## Supported features
 
