@@ -33,7 +33,7 @@ Here are the features as listed in What's New document for each version of the l
 | - Unbound generic types and `nameof` | ✅ ||
 | - Simple lambda parameters with modifiers | ❌ ||
 | - User defined compound assignment |  🟡 | Supported syntactically, no constant/taint propagation ||
-| - Null-conditional assignment |  🟡 | `?.` is OK for both l- and r-vals, `?[]` works only in r-vals ||
+| - Null-conditional assignment | ✅ | ||
 
 
 ## Primary constructors
