@@ -16,7 +16,7 @@ Here are the features as listed in What's New document for each version of the l
 | - `Experimental` attribute | ✅ ||
 | - Interceptors | 🟡 | Supported syntactically, not supported for function call resolution |
 | **C# 13** || [learn.microsoft.com/.../whats-new/csharp-13](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13) |
-| - `params` collections | ✅ | Supported syntactically, cross-function taint not propagated (a non-C#-specific Opengrep [bug](http://github.com/opengrep/opengrep/issues/526))|
+| - `params` collections | ✅ ||
 | - New lock object | ✅ ||
 | - New escape sequence | ✅ ||
 | - Method group natural type | 🟡 | Overloading resulution is supported by Opengrep only partially |
