@@ -206,7 +206,7 @@ static public class C
 
 If you want to match extension methods for taint flow analysis, it's better to use the latter syntax.
 
-For matching extension methods, it's best to match using:
+For matching extension properties, it's best to match using:
 
 ```yaml
 - patterns:
