@@ -336,8 +336,24 @@ the `lst` gets tainted by the append and so it should flow into the sink.
  with `--taint-intrafile`: ✅ **Finding detected**
 - Semgrep with `--pro-intrafile` ❌ No finding
 
+## Example 10: variadic functions
 
- 
+Taint is propagated also through variadic arguments. For example:
+
+```python
+def process_elements(*args):
+    for x in args:
+        sink(x)
+
+process_elements('a', 'b', source(), 'z')
+``` 
+
+**Results:**
+- Opengrep
+ without `--taint-intrafile`: ❌ No finding
+- Opengrep
+ with `--taint-intrafile`: ✅ **Finding detected**
+- Semgrep with `--pro-intrafile` ❌ No finding
 
 ---
 # Features not yet implemented:
@@ -373,7 +389,8 @@ class ChildClass(BaseClass):
 | 7 | Topological order (JS) | ❌ | ✅ | ✅ |
 | 8 | Higher order functions | ❌ | ✅ | partial |
 | 9 | Tainting methods | ❌ | ✅ | ❌ |
-| 10 | Inheritance | ❌ | ❌ | ❌ |
+| 10 | Variadic functions | ❌ | ✅ | ❌ |
+| 11 | Inheritance | ❌ | ❌ | ❌ |
 **Key Findings:**
 - **Opengrep
  with `--taint-intrafile` finds  7/9 examples** ✅
