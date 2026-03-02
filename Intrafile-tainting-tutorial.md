@@ -356,7 +356,7 @@ process_elements('a', 'b', source(), 'z')
 - Semgrep with `--pro-intrafile` ❌ No finding
 
 ---
-# Features not yet implemented:
+## Features not yet implemented:
 1. Inheritance is not yet supported, for example the following gives a false negative:
 ```python
 class BaseClass:
@@ -376,7 +376,7 @@ class ChildClass(BaseClass):
 - Semgrep with `--pro-intrafile`: ❌ No finding
 
 
-# Summary Table
+## Summary Table
 
 | Example | Description | Opengrep without flag | Opengrep `--taint-intrafile` | Semgrep `--pro-intrafile` |
 |---------|-------------|-------------------|------------------------------|---------------------------|
