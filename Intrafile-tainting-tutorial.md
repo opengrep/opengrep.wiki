@@ -376,7 +376,7 @@ class ChildClass(BaseClass):
 - Semgrep with `--pro-intrafile`: ❌ No finding
 
 
-## Summary Table
+# Summary Table
 
 | Example | Description | Opengrep without flag | Opengrep `--taint-intrafile` | Semgrep `--pro-intrafile` |
 |---------|-------------|-------------------|------------------------------|---------------------------|
