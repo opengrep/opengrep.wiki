@@ -299,6 +299,7 @@ caller();
  with `--taint-intrafile`: ✅ **Finding detected**
 - Semgrep with `--pro-intrafile`: ✅ **Finding detected**
 
+---
 
 ## Example 8: Higher order functions. 
 ```typescript
@@ -318,6 +319,8 @@ This is a complex issue. Support for various constructs is subtle and language d
  with `--taint-intrafile`: ✅ **Finding detected**
 - Semgrep with `--pro-intrafile` ❌ No finding (but simpler use cases are detected)
 
+---
+
 ## Example 9: methods that taint
 
 Consider the following:
@@ -335,6 +338,8 @@ the `lst` gets tainted by the append and so it should flow into the sink.
 - Opengrep
  with `--taint-intrafile`: ✅ **Finding detected**
 - Semgrep with `--pro-intrafile` ❌ No finding
+
+---
 
 ## Example 10: variadic functions
 
@@ -356,6 +361,7 @@ process_elements('a', 'b', source(), 'z')
 - Semgrep with `--pro-intrafile` ❌ No finding
 
 ---
+
 ## Features not yet implemented:
 1. Inheritance is not yet supported, for example the following gives a false negative:
 ```python
@@ -375,6 +381,7 @@ class ChildClass(BaseClass):
  with `--taint-intrafile`: ❌ No finding
 - Semgrep with `--pro-intrafile`: ❌ No finding
 
+---
 
 ## Summary Table
 
