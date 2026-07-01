@@ -52,7 +52,7 @@ Intra-file taint analysis (`--taint-intrafile`) is available for VB files.
 - **Dim with inferred initialization**  
   A pattern like `Dim foo As C = New C(...)` also matches forms such as `Dim foo As New C(...)`.
 
-## TODOs / Known Limitations in Semgrep 1.12.0
+## TODOs / Known Limitations in Opengrep 1.12.0
 
 - **LINQ constructor semantics**  
   Opengrep doesn’t currently interpret LINQ query constructors semantically.  
