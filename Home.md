@@ -1,4 +1,4 @@
-Welcome to the Opengrep wiki! 
+<img width="48" height="48" alt="opengrep" src="https://github.com/user-attachments/assets/cfd1a7be-69ef-4d51-928e-9e473828301f" /> Welcome to the Opengrep wiki! 
 
 Here you'll find documentation for functionality added since the fork, along with practical notes on writing rules and running Opengrep against specific programming languages.
 
